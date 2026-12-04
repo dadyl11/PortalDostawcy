@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faktury do księgowania (demo)</title>
+<script>
+  try { if (sessionStorage.getItem("portal_sesja") !== "ok") { location.replace("logowanie.html?powrot=faktury_do_ksiegowania.html"); } }
+  catch (e) { location.replace("logowanie.html"); }
+</script>
+<style>
+  :root { --tekst:#1c2733; --ramka:#c9d3dc; --akcent:#12304a; --tlo2:#eef3f7; --blad:#9b1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.45 "Segoe UI", Arial, sans-serif; color:var(--tekst); background:#fff; }
+  main { max-width:1240px; margin:0 auto; padding:20px 24px; }
+  h1 { margin:0 0 4px; font-size:28px; color:var(--akcent); }
+  .podtytul { margin:0 0 20px; color:#52606d; }
+  .stopka { margin-top:28px; font-size:13px; color:#6b7785; }
+  .pasek { display:flex; justify-content:space-between; margin:0 0 16px; padding:8px 12px; background:var(--tlo2);
+           border:1px solid var(--ramka); border-radius:6px; font-size:15px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--ramka); vertical-align:top; }
+  th { background:var(--tlo2); font-weight:600; }
+  td:nth-child(1), td:nth-child(3), td:nth-child(4) { white-space:nowrap; }
+  td:nth-child(4), th:nth-child(4) { text-align:right; }
+</style>
+</head>
+<body>
+<main>
+  <div class="pasek"><span id="zalogowany">Zalogowano jako: <strong>robot.faktury</strong></span>
+    <a id="wyloguj" href="logowanie.html">Wyloguj</a></div>
+  <h1>Faktury do księgowania</h1>
+  <p class="podtytul">Faktury od dostawców oczekujące na przypisanie kategorii kosztu. Dane fikcyjne, strona do zajęć.</p>
+  <table id="faktury">
+    <thead><tr><th>Numer faktury</th><th>Dostawca</th><th>Data</th><th>Kwota brutto (PLN)</th><th>Opis pozycji</th></tr></thead>
+    <tbody>
+      <tr data-faktura="FV-301"><td>FV-301</td><td>Alfa Materiały Sp. z o.o.</td><td>2026-11-03</td><td>3480</td><td>Folia stretch 20 rolek, taśma pakowa 48 mm, 36 szt.</td></tr>
+      <tr data-faktura="FV-302"><td>FV-302</td><td>Beta Logistyka S.A.</td><td>2026-11-04</td><td>12950</td><td>Transport palet Warszawa-Gdańsk, 14 kursów w październiku</td></tr>
+      <tr data-faktura="FV-303"><td>FV-303</td><td>Gamma Opakowania Sp. z o.o.</td><td>2026-11-05</td><td>6480</td><td>Karton klapowy 400x300x200, 5000 szt.</td></tr>
+      <tr data-faktura="FV-304"><td>FV-304</td><td>Delta Serwis Sp. z o.o.</td><td>2026-11-06</td><td>10000</td><td>Przegląd i serwis wózków widłowych, umowa roczna</td></tr>
+      <tr data-faktura="FV-305"><td>FV-305</td><td>Epsilon Biuro Sp. j.</td><td>2026-11-09</td><td>743</td><td>Papier ksero A4, 20 ryz; tonery do drukarki</td></tr>
+      <tr data-faktura="FV-306"><td>FV-306</td><td>Zeta Kurier Sp. z o.o.</td><td>2026-11-10</td><td>318</td><td>Przesyłki kurierskie wg zestawienia z 31.10</td></tr>
+      <tr data-faktura="FV-307"><td>FV-307</td><td>Eta Consulting Sp. z o.o.</td><td>2026-11-11</td><td>8900</td><td>Usługa jak ustalono w rozmowie</td></tr>
+      <tr data-faktura="FV-308"><td>FV-308</td><td>Theta Montaż Sp. z o.o.</td><td>2026-11-12</td><td>5760</td><td>Transport i montaż regałów magazynowych</td></tr>
+      <tr data-faktura="FV-309"><td>FV-309</td><td>Iota Pack Sp. z o.o.</td><td>2026-11-13</td><td>2150</td><td></td></tr>
+      <tr data-faktura="FV-310"><td>FV-310</td><td>Kappa Zaopatrzenie Sp. z o.o.</td><td>2026-11-16</td><td>1275</td><td>Śruby M8, nakrętki, podkładki - komplet na linię 2</td></tr>
+      <tr data-faktura="FV-311"><td>FV-311</td><td>Lambda Catering Sp. z o.o.</td><td>2026-11-17</td><td>960</td><td>Obiady dla uczestników szkolenia, 24 os.</td></tr>
+      <tr data-faktura="FV-312"><td>FV-312</td><td>My Stal Sp. z o.o.</td><td>2026-11-18</td><td>11200</td><td>Blacha stalowa 2 mm, 3 tony</td></tr>
+      <tr data-faktura="FV-313"><td>FV-313</td><td>Ni Transport Sp. z o.o.</td><td>2026-11-19</td><td>4200</td><td>Przewóz kontenera 40 stóp z portu w Gdyni do magazynu w Łodzi</td></tr>
+      <tr data-faktura="FV-314"><td>FV-314</td><td>Ksi Opakowania S.A.</td><td>2026-11-19</td><td>2780</td><td>Worki foliowe 60 l, 40 rolek; stretch ręczny 12 szt.</td></tr>
+      <tr data-faktura="FV-315"><td>FV-315</td><td>Omikron Serwis Sp. z o.o.</td><td>2026-11-20</td><td>7350</td><td>Naprawa przenośnika taśmowego, robocizna i części</td></tr>
+      <tr data-faktura="FV-316"><td>FV-316</td><td>Pi Biuro Sp. j.</td><td>2026-11-20</td><td>389</td><td>Długopisy, zeszyty A5, segregatory 20 szt.</td></tr>
+      <tr data-faktura="FV-317"><td>FV-317</td><td>Ro Energia Sp. z o.o.</td><td>2026-11-23</td><td>14800</td><td>Energia elektryczna, rozliczenie za październik</td></tr>
+      <tr data-faktura="FV-318"><td>FV-318</td><td>Sigma Consulting Sp. z o.o.</td><td>2026-11-23</td><td>9500</td><td>Audyt bezpieczeństwa IT, 5 dni roboczych</td></tr>
+      <tr data-faktura="FV-319"><td>FV-319</td><td>Tau Pack Sp. z o.o.</td><td>2026-11-24</td><td>640</td><td></td></tr>
+      <tr data-faktura="FV-320"><td>FV-320</td><td>Ypsilon Kurier Sp. z o.o.</td><td>2026-11-24</td><td>275</td><td>Przesyłki kurierskie wg zestawienia z 15.11</td></tr>
+      <tr data-faktura="FV-321"><td>FV-321</td><td>Fi Hurt Sp. z o.o.</td><td>2026-11-25</td><td>10001</td><td>Profile aluminiowe 40x40, 500 m</td></tr>
+      <tr data-faktura="FV-322"><td>FV-322</td><td>Chi Catering Sp. z o.o.</td><td>2026-11-25</td><td>1480</td><td>Catering na spotkanie zarządu, 30 os.</td></tr>
+      <tr data-faktura="FV-323"><td>FV-323</td><td>Psi Montaż Sp. z o.o.</td><td>2026-11-26</td><td>6200</td><td>Montaż linii pakującej, 3 dni</td></tr>
+      <tr data-faktura="FV-324"><td>FV-324</td><td>Omega Serwis Sp. z o.o.</td><td>2026-11-26</td><td>850</td><td>Usługa</td></tr>
+      <tr data-faktura="FV-325"><td>FV-325</td><td>Nova Logistyka S.A.</td><td>2026-11-27</td><td>23500</td><td>Transport międzynarodowy, 6 kursów, Rotterdam-Łódź</td></tr>
+      <tr data-faktura="FV-326"><td>FV-326</td><td>Orion Materiały Sp. z o.o.</td><td>2026-11-27</td><td>5300</td><td>Smar przemysłowy 20 kg, rękawice robocze 200 par</td></tr>
+      <tr data-faktura="FV-327"><td>FV-327</td><td>Polaris Kartony Sp. z o.o.</td><td>2026-11-30</td><td>3150</td><td>Kartony 300x200x150, 3000 szt.; taśma klejąca</td></tr>
+      <tr data-faktura="FV-328"><td>FV-328</td><td>Vega Doradztwo Sp. z o.o.</td><td>2026-11-30</td><td>12000</td><td></td></tr>
+      <tr data-faktura="FV-329"><td>FV-329</td><td>Lyra Technika Sp. z o.o.</td><td>2026-12-01</td><td>4750</td><td>Czujniki temperatury, 25 szt., oraz ich montaż</td></tr>
+      <tr data-faktura="FV-330"><td>FV-330</td><td>Sirius Media Sp. z o.o.</td><td>2026-12-01</td><td>320</td><td>Prenumerata czasopism branżowych na 2027</td></tr>
+    </tbody>
+  </table>
+  <p class="stopka">Strona demonstracyjna. Kwoty w pełnych złotych. Pusty opis oznacza, że dostawca go nie podał.</p>
+</main>
+<script>
+  document.getElementById("wyloguj").addEventListener("click", function () {
+    try { sessionStorage.removeItem("portal_sesja"); } catch (e) {}
+  });
+</script>
+</body>
+</html>

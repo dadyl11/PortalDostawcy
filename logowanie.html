@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logowanie do portalu faktur (demo)</title>
+<style>
+  :root { --tekst:#1c2733; --ramka:#c9d3dc; --akcent:#12304a; --tlo2:#eef3f7; --blad:#9b1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.45 "Segoe UI", Arial, sans-serif; color:var(--tekst); background:#fff; }
+  main { max-width:1240px; margin:0 auto; padding:20px 24px; }
+  h1 { margin:0 0 4px; font-size:28px; color:var(--akcent); }
+  .podtytul { margin:0 0 20px; color:#52606d; }
+  .stopka { margin-top:28px; font-size:13px; color:#6b7785; }
+  main { max-width:460px; margin:48px auto; border:1px solid var(--ramka); border-radius:8px; padding:28px; }
+  label { display:block; margin:16px 0 6px; font-weight:600; }
+  input { width:100%; padding:10px 12px; font:inherit; border:1px solid var(--ramka); border-radius:6px; }
+  button { margin-top:22px; padding:10px 22px; font:inherit; font-weight:600; color:#fff; background:var(--akcent);
+           border:0; border-radius:6px; cursor:pointer; }
+  #blad { margin:16px 0 0; color:var(--blad); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Portal faktur</h1>
+  <p class="podtytul">Zaloguj się, aby zobaczyć faktury do księgowania. Dane fikcyjne, strona do zajęć.</p>
+  <form id="logowanie" novalidate>
+    <label for="uzytkownik">Użytkownik</label>
+    <input id="uzytkownik" name="uzytkownik" type="text" autocomplete="username">
+    <label for="haslo">Hasło</label>
+    <input id="haslo" name="haslo" type="password" autocomplete="current-password">
+    <button id="zaloguj" type="submit">Zaloguj</button>
+    <p id="blad" role="alert" hidden>Nieprawidłowy użytkownik lub hasło.</p>
+  </form>
+  <p class="stopka">Logowanie jest symulacją w przeglądarce (dane w kodzie strony), a nie zabezpieczeniem.</p>
+</main>
+<script>
+(function () {
+  var LOGIN = "robot.faktury", HASLO = "Faktury!2026", DOMYSLNA = "faktury_do_ksiegowania.html";
+  function cel() {
+    var p = new URLSearchParams(location.search).get("powrot");
+    return (p && /^[A-Za-z0-9_-]+\.html$/.test(p)) ? p : DOMYSLNA;
+  }
+  document.getElementById("logowanie").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var u = document.getElementById("uzytkownik").value;
+    var h = document.getElementById("haslo").value;
+    if (u === LOGIN && h === HASLO) {
+      try { sessionStorage.setItem("portal_sesja", "ok"); } catch (x) {}
+      location.href = cel();
+    } else {
+      document.getElementById("blad").hidden = false;
+      document.getElementById("haslo").value = "";
+    }
+  });
+})();
+</script>
+</body>
+</html>
