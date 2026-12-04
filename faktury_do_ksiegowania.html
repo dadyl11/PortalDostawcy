@@ -23,6 +23,9 @@
   th { background:var(--tlo2); font-weight:600; }
   td:nth-child(1), td:nth-child(3), td:nth-child(4) { white-space:nowrap; }
   td:nth-child(4), th:nth-child(4) { text-align:right; }
+  .narzedzia { margin:0 0 18px; }
+  .przycisk { display:inline-block; padding:9px 20px; font-weight:600; color:#fff; background:var(--akcent);
+              border-radius:6px; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -31,6 +34,7 @@
     <a id="wyloguj" href="logowanie.html">Wyloguj</a></div>
   <h1>Faktury do księgowania</h1>
   <p class="podtytul">Faktury od dostawców oczekujące na przypisanie kategorii kosztu. Dane fikcyjne, strona do zajęć.</p>
+  <div class="narzedzia"><a id="pobierz-csv" class="przycisk" data-akcja="pobierz-csv" href="faktury_do_ksiegowania.csv" download="faktury_do_ksiegowania.csv">Pobierz CSV</a></div>
   <table id="faktury">
     <thead><tr><th>Numer faktury</th><th>Dostawca</th><th>Data</th><th>Kwota brutto (PLN)</th><th>Opis pozycji</th></tr></thead>
     <tbody>
