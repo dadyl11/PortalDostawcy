@@ -1,7 +1,7 @@
 /* Portal faktur: wersja szkoleniowa (katalog szkolenie/).
    Strony statyczne, bez serwera. Stan trzyma sessionStorage (klucze portal_*), więc znika po zamknięciu karty.
    Parametry adresu (zapamiętywane na czas sesji karty):
-     wersja=A|B        B zmienia identyfikatory i etykiety (symulacja zmiany interfejsu)
+     wersja=A|B|B-LAB02  B zmienia identyfikatory i etykiety. B-LAB02 zmienia tylko identyfikator przycisku logowania.
      opoznienie=0..5000  opóźnienie w ms przy wyświetlaniu i filtrowaniu listy
      awaria=0..5       tyle pierwszych prób "Pobierz CSV" kończy się błędem
      bug=suma          pole "Razem" pomija ostatni widoczny wiersz
@@ -29,7 +29,7 @@
     }
     var w = String(wart('wersja') || 'A').toUpperCase();
     return {
-      wersja: (w === 'B') ? 'B' : 'A',
+      wersja: ['A', 'B', 'B-LAB02'].includes(w) ? w : 'A',
       uczen: String(wart('uczen')) === '1' ? 1 : 0,
       opoznienie: liczba('opoznienie', 0, 5000),
       awaria: liczba('awaria', 0, 5),
@@ -162,7 +162,7 @@
       });
       return s;
     }
-    p.appendChild(grupa('Wersja', 'wersja', [['A', 'A'], ['B', 'B']]));
+    p.appendChild(grupa('Wersja', 'wersja', [['A', 'A'], ['B', 'B'], ['B-LAB02', 'B (LAB 02)']]));
     p.appendChild(grupa('Opóźnienie', 'opoznienie', [[0, 'brak'], [1500, '1500 ms']]));
     p.appendChild(grupa('Awaria eksportu', 'awaria', [[0, 'brak'], [2, '2 próby']]));
     p.appendChild(grupa('Błąd sumy', 'bug', [['', 'wył.'], ['suma', 'wł.']]));
@@ -186,7 +186,8 @@
     form.appendChild(el('input', { id: u.idUzytkownik, name: u.idUzytkownik, type: 'text', autocomplete: 'username' }));
     form.appendChild(el('label', { 'for': u.idHaslo }, u.etykietaHaslo));
     form.appendChild(el('input', { id: u.idHaslo, name: u.idHaslo, type: 'password', autocomplete: 'current-password' }));
-    form.appendChild(el('button', { id: u.idPrzycisk, type: 'submit' }, u.przycisk));
+    var idPrzycisku = cfg.wersja === 'B-LAB02' ? 'zaloguj-lab02' : u.idPrzycisk;
+    form.appendChild(el('button', { id: idPrzycisku, type: 'submit' }, u.przycisk));
     var blad = el('p', { id: u.idBlad, role: 'alert' }, 'Nieprawidłowy użytkownik lub hasło.');
     blad.hidden = true;
     form.appendChild(blad);
@@ -375,7 +376,7 @@
   function init(strona) {
     var cfg = parseConfig(root.location.search, czytaj(KLUCZE.cfg, {}));
     zapisz(KLUCZE.cfg, cfg);
-    var ui = UI[cfg.wersja];
+    var ui = cfg.wersja === 'B-LAB02' ? UI.A : UI[cfg.wersja];
     var app = root.document.getElementById('app');
     root.document.title = (strona === 'logowanie') ? ui.tytulLogowanie : ui.tytulLista;
     if (strona === 'logowanie') { strona_logowania(app, cfg, ui); } else { strona_listy(app, cfg, ui); }
